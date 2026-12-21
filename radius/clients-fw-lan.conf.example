@@ -1,0 +1,6 @@
+client ALL-INTERNAL {
+    ipaddr = 0.0.0.0/0
+    proto = udp
+    secret = CHANGE_ME
+    shortname = ALL-INTERNAL
+}

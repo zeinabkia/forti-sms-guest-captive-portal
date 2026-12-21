@@ -1,0 +1,27 @@
+# Environment and secrets
+.env
+.env.*
+!.env.example
+
+# Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+
+# Logs
+*.log
+
+# Runtime secrets
+radius/clients-fw-lan.conf
+
+# Backups and temporary files
+*.before-*
+*.bak
+*.backup
+*.old
+
+# Local-only files
+[internal]
+
+\[internal\]

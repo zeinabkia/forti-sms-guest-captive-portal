@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>در حال احراز هویت</title>
+</head>
+<body>
+    <main>
+        <h2>در حال اتصال به شبکه مهمان...</h2>
+        <p>لطفاً چند لحظه صبر کنید.</p>
+
+        <form id="fortigate-auth" action="{{ post_url }}" method="post">
+            <input type="hidden" name="magic" value="{{ magic }}">
+            <input type="hidden" name="username" value="{{ username }}">
+            <input type="hidden" name="password" value="{{ password }}">
+            <button type="submit">ادامه</button>
+        </form>
+    </main>
+
+    <script>
+        document.getElementById("fortigate-auth").submit();
+    </script>
+</body>
+</html>

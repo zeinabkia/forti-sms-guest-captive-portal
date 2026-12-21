@@ -1,0 +1,57 @@
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: guest-portal-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB}
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - guest-portal-net
+
+  app:
+    build: .
+    container_name: guest-portal-app
+    restart: unless-stopped
+    env_file:
+      - .env
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "8000:8000"
+    networks:
+      - guest-portal-net
+
+  radius:
+    build: ./radius
+    container_name: guest-portal-radius
+    restart: unless-stopped
+    environment:
+      RADIUS_DB_PASSWORD: ${POSTGRES_PASSWORD}
+      RADIUS_FW_LAN_SECRET: ${RADIUS_FW_LAN_SECRET}
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "172.17.19.21:1812:1812/udp"
+    networks:
+      - guest-portal-net
+
+volumes:
+  postgres_data:
+
+networks:
+  guest-portal-net:
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 172.19.0.0/24

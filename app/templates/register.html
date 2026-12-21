@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Rahkar Guest Wi-Fi</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <main class="card">
+        <div class="brand">RAHKAR</div>
+
+        <div class="wifi-icon">Wi-Fi</div>
+
+        <h1>اینترنت مهمان راهکار</h1>
+        <p>برای دریافت اطلاعات ورود، شماره موبایل خود را وارد کنید.</p>
+
+        {% if error %}
+        <div class="message error">{{ error }}</div>
+        {% endif %}
+
+        {% if success %}
+        <div class="message success">{{ success }}</div>
+        {% endif %}
+
+        {% if show_login %}
+        <a class="button"
+           href="{% if state %}/login?state={{ state | urlencode }}{% else %}/login{% endif %}">
+            ورود با اطلاعات پیامکی
+        </a>
+        {% else %}
+        <form action="/register" method="post">
+
+            {% if state %}
+            <input type="hidden" name="state" value="{{ state }}">
+            {% endif %}
+
+            <label for="phone">شماره موبایل</label>
+
+            <input
+                id="phone"
+                name="phone"
+                type="tel"
+                inputmode="numeric"
+                placeholder="09123456789"
+                pattern="09[0-9]{9}"
+                maxlength="11"
+                required
+            >
+
+            <button type="submit">
+                دریافت نام کاربری و رمز عبور
+            </button>
+        </form>
+        {% endif %}
+
+        <div class="footer">Rahkar Guest Network</div>
+    </main>
+</body>
+</html>
